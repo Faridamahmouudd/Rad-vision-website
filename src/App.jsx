@@ -130,15 +130,27 @@ function StockNotice({ isArabic }) {
   );
 }
 
-const plasticFilmVariants = [
-  { size: "A3", dimensions: "29.7 × 42 cm", price: 1000 },
-  { size: "A4", dimensions: "21 × 29.7 cm", price: 500 },
-  { size: "8×10", dimensions: "20.3 × 25.4 cm", price: 425 },
-  { size: "11×14", dimensions: "27.9 × 35.6 cm", price: 1000 },
-  { size: "A3+", dimensions: "33 × 45 cm", price: 1150 },
-  { size: "B4", dimensions: "25.7 × 36.4 cm", price: 800 },
-  { size: "10×12", dimensions: "25.4 × 30.5 cm", price: 650 },
-];
+// Independent prices for blue and white plastic medical films (EGP / 100-sheet box).
+const plasticFilmVariants = {
+  Blue: [
+    { size: "A3", dimensions: "29.7 × 42 cm", price: 1000 },
+    { size: "A4", dimensions: "21 × 29.7 cm", price: 500 },
+    { size: "8×10", dimensions: "20.3 × 25.4 cm", price: 425 },
+    { size: "11×14", dimensions: "27.9 × 35.6 cm", price: 900 },
+    { size: "A3+", dimensions: "33 × 45 cm", price: 1150 },
+    { size: "B4", dimensions: "25.7 × 36.4 cm", price: 800 },
+    { size: "10×12", dimensions: "25.4 × 30.5 cm", price: 650 },
+  ],
+  White: [
+    { size: "A3", dimensions: "29.7 × 42 cm", price: 900 },
+    { size: "A4", dimensions: "21 × 29.7 cm", price: 450 },
+    { size: "8×10", dimensions: "20.3 × 25.4 cm", price: 400 },
+    { size: "11×14", dimensions: "27.9 × 35.6 cm", price: 800 },
+    { size: "A3+", dimensions: "33 × 45 cm", price: 1150 },
+    { size: "B4", dimensions: "25.7 × 36.4 cm", price: 700 },
+    { size: "10×12", dimensions: "25.4 × 30.5 cm", price: 650 },
+  ],
+};
 
 const glossyPaperVariants = [
   { size: "A3", weight: "180 GSM", price: 350 },
@@ -747,9 +759,10 @@ function App() {
     },
   };
 
+  const currentPlasticVariants = plasticFilmVariants[plasticColor];
   const selectedPlasticVariant =
-    plasticFilmVariants.find((item) => item.size === plasticSize) ||
-    plasticFilmVariants[0];
+    currentPlasticVariants.find((item) => item.size === plasticSize) ||
+    currentPlasticVariants[0];
 
   const selectedGlossyVariant =
     glossyPaperVariants.find(
@@ -1231,6 +1244,7 @@ function App() {
             quantity={quantity}
             setQuantity={setQuantity}
             selectedVariant={selectedPlasticVariant}
+            variants={currentPlasticVariants}
             addToCart={addPlasticToCart}
             buyNow={buyPlasticNow}
             goHome={goHome}
@@ -1958,6 +1972,7 @@ function PlasticFilmPage({
   quantity,
   setQuantity,
   selectedVariant,
+  variants,
   addToCart,
   buyNow,
   goHome,
@@ -2022,7 +2037,7 @@ function PlasticFilmPage({
               </div>
 
               <div className="size-grid">
-                {plasticFilmVariants.map((variant) => (
+                {variants.map((variant) => (
                   <button
                     key={variant.size}
                     className={
