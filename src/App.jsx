@@ -1665,20 +1665,6 @@ function HomePage({
                 : "Medical films and imaging consumables, integrated printer systems and flexible contract solutions, backed by specialized service and technical support."}
             </p>
 
-            <div className="hero-points">
-              <span>
-                <CheckCircle2 size={18} />
-                {isArabic ? "جودة موثوقة" : "Trusted Quality"}
-              </span>
-              <span>
-                <CheckCircle2 size={18} />
-                {isArabic ? "أداء ثابت" : "Reliable Performance"}
-              </span>
-              <span>
-                <CheckCircle2 size={18} />
-                {isArabic ? "دعم فني متخصص" : "Expert Support"}
-              </span>
-            </div>
 
             <div className="hero-actions">
               <button
