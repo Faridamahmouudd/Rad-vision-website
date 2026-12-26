@@ -271,13 +271,22 @@ const searchAliases = {
     "زيروكس xerox 7835 7845 7855 برنتر طابعة glossy paper color black target",
 };
 
-const detailHref = (type, id) => {
+const detailHref = (type, id) =>
+  `/${type === "printer" ? "t" : "p"}/${encodeURIComponent(id)}`;
+
+const readDetailLocation = () => {
   const url = new URL(window.location.href);
-  url.searchParams.delete("product");
-  url.searchParams.delete("printer");
-  url.searchParams.set(type, id);
-  url.hash = "";
-  return url.pathname + url.search;
+  const match = url.pathname.match(/^\/(p|t)\/([^/]+?)\/?$/);
+  if (match) {
+    return {
+      productId: match[1] === "p" ? match[2] : null,
+      printerId: match[1] === "t" ? match[2] : null,
+    };
+  }
+  return {
+    productId: url.searchParams.get("product"),
+    printerId: url.searchParams.get("printer"),
+  };
 };
 
 const followDetailLink = (event, open) => {
@@ -830,20 +839,39 @@ function App() {
 
 
   const navigateToPage = (nextPage, extraState = {}) => {
-    const url = new URL(window.location.href);
-    url.searchParams.delete("product");
-    url.searchParams.delete("printer");
-    if (nextPage === "product") url.searchParams.set("product", extraState.productId);
-    if (nextPage === "printer") url.searchParams.set("printer", extraState.printerId);
-    window.history.pushState({ page: nextPage, ...extraState }, "", url);
+    const path =
+      nextPage === "product" ? detailHref("product", extraState.productId) :
+      nextPage === "printer" ? detailHref("printer", extraState.printerId) :
+      "/";
+    window.history.pushState({ page: nextPage, ...extraState }, "", path);
     setPage(nextPage);
   };
 
+  const detailData = useRef(null);
+  detailData.current = { products, printers, catalogProducts };
+
   useEffect(() => {
     const restorePage = (event) => {
-      const params = new URLSearchParams(window.location.search);
-      const product = products.find(item => item.id === params.get("product"));
-      const printer = printers.find(item => item.id === params.get("printer"));
+      const { productId, printerId } = readDetailLocation();
+      const { products, printers, catalogProducts } = detailData.current;
+      const product = products.find(item => item.id === productId);
+      const printer = printers.find(item => item.id === printerId);
+      const url = new URL(window.location.href);
+      const canonical = product ? detailHref("product", product.id)
+        : printer ? detailHref("printer", printer.id) : "/";
+      const state = event?.state || window.history.state;
+      if (product || printer) {
+        window.history.replaceState({
+          ...state,
+          page: product ? "product" : "printer",
+          ...(product ? { productId: product.id } : { printerId: printer.id }),
+        }, "", canonical);
+      } else {
+        for (const key of [...url.searchParams.keys()]) {
+          if (/^(fbclid|gclid|msclkid|igshid|utm_.*)$/i.test(key)) url.searchParams.delete(key);
+        }
+        if (url.href !== window.location.href) window.history.replaceState(state, "", url);
+      }
       setSelectedImage(0);
       setQuantity(1);
       setSelectedProduct(product || null);
@@ -870,6 +898,12 @@ function App() {
     window.addEventListener("popstate", restorePage);
     return () => window.removeEventListener("popstate", restorePage);
   }, []);
+
+  useEffect(() => {
+    const item = page === "product" ? selectedProduct
+      : page === "printer" ? selectedPrinter : null;
+    document.title = item ? `${item.name} | Rad Vision` : "Rad Vision";
+  }, [page, selectedProduct, selectedPrinter]);
 
   const scrollTo = (id) => {
     if (page !== "home") navigateToPage("home");
@@ -1246,7 +1280,7 @@ function App() {
         setLanguage={setLanguage}
         goHome={goHome}
         scrollTo={scrollTo}
-        setPage={setPage}
+        setPage={navigateToPage}
         cartCount={cartCount}
         products={products}
         printers={printers}
@@ -1372,7 +1406,7 @@ function App() {
           cartTotal={cartTotal}
           changeCartQuantity={changeCartQuantity}
           removeCartItem={removeCartItem}
-          setPage={setPage}
+          setPage={navigateToPage}
           goHome={goHome}
         />
       )}
@@ -1382,7 +1416,7 @@ function App() {
           isArabic={isArabic}
           cart={cart}
           cartTotal={cartTotal}
-          setPage={setPage}
+          setPage={navigateToPage}
           navigateToPage={navigateToPage}
         />
       )}
