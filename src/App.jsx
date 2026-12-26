@@ -271,6 +271,21 @@ const searchAliases = {
     "زيروكس xerox 7835 7845 7855 برنتر طابعة glossy paper color black target",
 };
 
+const detailHref = (type, id) => {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("product");
+  url.searchParams.delete("printer");
+  url.searchParams.set(type, id);
+  url.hash = "";
+  return url.pathname + url.search;
+};
+
+const followDetailLink = (event, open) => {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  open();
+};
+
 function App() {
   const [language, setLanguage] = useState("ar");
   const [page, setPage] = useState("home");
@@ -815,46 +830,49 @@ function App() {
 
 
   const navigateToPage = (nextPage, extraState = {}) => {
-    window.history.pushState(
-      { page: nextPage, ...extraState },
-      "",
-      window.location.href
-    );
+    const url = new URL(window.location.href);
+    url.searchParams.delete("product");
+    url.searchParams.delete("printer");
+    if (nextPage === "product") url.searchParams.set("product", extraState.productId);
+    if (nextPage === "printer") url.searchParams.set("printer", extraState.printerId);
+    window.history.pushState({ page: nextPage, ...extraState }, "", url);
     setPage(nextPage);
   };
 
   useEffect(() => {
-    // Give the initial page a state entry so browser/mobile Back moves inside the site first.
-    if (!window.history.state?.page) {
-      window.history.replaceState({ page: "home" }, "", window.location.href);
-    }
-
-    const handlePopState = (event) => {
-      const nextPage = event.state?.page || "home";
-      setPage(nextPage);
-
-      if (nextPage === "product") {
-        const productId = event.state?.productId;
-        const product = products.find((item) => item.id === productId);
-        if (product) setSelectedProduct(product);
-      } else if (nextPage === "printer") {
-        const printerId = event.state?.printerId;
-        const printer = printers.find((item) => item.id === printerId);
-        if (printer) setSelectedPrinter(printer);
+    const restorePage = (event) => {
+      const params = new URLSearchParams(window.location.search);
+      const product = products.find(item => item.id === params.get("product"));
+      const printer = printers.find(item => item.id === params.get("printer"));
+      setSelectedImage(0);
+      setQuantity(1);
+      setSelectedProduct(product || null);
+      setSelectedPrinter(printer || null);
+      if (product) {
+        setPlasticColor(product.id === "plastic-film-white" ? "White" : "Blue");
+        setPlasticSize("A3");
+        setGlossySize("A3");
+        setGlossyWeight("180 GSM");
+        setFujiLaserSize("8×10");
+        setFujiDihtSize("8×10");
+        setHuqFilmSize("8×10");
+        setCatalogSize(catalogProducts[product.id]?.variants?.[0]?.size || "");
+        setPage("product");
+      } else if (printer) {
+        setPage("printer");
       } else {
-        setSelectedProduct(null);
-        setSelectedPrinter(null);
+        const previous = event?.state?.page;
+        setPage(previous && !["product", "printer"].includes(previous) ? previous : "home");
       }
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo(0, 0);
     };
-
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, [products, printers]);
+    restorePage();
+    window.addEventListener("popstate", restorePage);
+    return () => window.removeEventListener("popstate", restorePage);
+  }, []);
 
   const scrollTo = (id) => {
-    setPage("home");
+    if (page !== "home") navigateToPage("home");
 
     setTimeout(() => {
       document.getElementById(id)?.scrollIntoView({
@@ -1563,11 +1581,12 @@ function Header({
                 <div className="site-search-results">
                   {searchResults.length ? (
                     searchResults.map((item) => (
-                      <button
-                        type="button"
+                      <a
+                        href={detailHref(item.resultType, item.id)}
+                        style={{ textDecoration: "none" }}
                         className="site-search-result"
                         key={`${item.resultType}-${item.id}`}
-                        onClick={() => openSearchResult(item)}
+                        onClick={event => followDetailLink(event, () => openSearchResult(item))}
                       >
                         <img src={item.image} alt="" />
                         <span>
@@ -1587,7 +1606,7 @@ function Header({
                             ? "منتج"
                             : "Product"}
                         </span>
-                      </button>
+                      </a>
                     ))
                   ) : (
                     <div className="site-search-empty">
@@ -1760,7 +1779,7 @@ function HomePage({
             <article
               className={`product-card ${!product.inStock ? "is-out-of-stock" : ""}`}
               key={product.id}
-              onClick={() => openProduct(product)}
+              style={{ position: "relative", cursor: "pointer" }}
             >
               <div className="product-picture">
                 <span className="category-badge">{product.category}</span>
@@ -1788,11 +1807,17 @@ function HomePage({
                   </div>
                 )}
 
-                <button>
+                <button tabIndex={-1} aria-hidden="true">
                   {isArabic ? "عرض المنتج" : "View Product"}
                   <ArrowRight size={17} />
                 </button>
               </div>
+              <a
+                href={detailHref("product", product.id)}
+                aria-label={product.name}
+                onClick={event => followDetailLink(event, () => openProduct(product))}
+                style={{ position: "absolute", inset: 0, zIndex: 10, borderRadius: "inherit" }}
+              />
             </article>
           ))}
         </div>
@@ -1822,8 +1847,7 @@ function HomePage({
             <article
               className={`printer-card ${!printer.inStock ? "is-out-of-stock" : ""}`}
               key={printer.id}
-              onClick={() => openPrinter(printer)}
-              style={{ cursor: "pointer" }}
+              style={{ position: "relative", cursor: "pointer" }}
             >
               <div className="printer-image">
                 {!printer.inStock && <span className="stock-unavailable-badge">{isArabic ? "غير متوفر حاليًا" : "Out of Stock"}</span>}
@@ -1842,10 +1866,7 @@ function HomePage({
                 )}
 
                 <button
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    openPrinter(printer);
-                  }}
+                  tabIndex={-1} aria-hidden="true"
                 >
                   {printer.cashOnly
                     ? isArabic
@@ -1857,6 +1878,12 @@ function HomePage({
                   <ArrowRight size={17} />
                 </button>
               </div>
+              <a
+                href={detailHref("printer", printer.id)}
+                aria-label={printer.name}
+                onClick={event => followDetailLink(event, () => openPrinter(printer))}
+                style={{ position: "absolute", inset: 0, zIndex: 10, borderRadius: "inherit" }}
+              />
             </article>
           ))}
         </div>
