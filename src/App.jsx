@@ -29,6 +29,8 @@ import heroRadiology from "./assets/hero-radiology-new.png";
 
 import plasticFilm from "./assets/products/plastic-film.png";
 import glossyPaper from "./assets/products/glossy-paper.png";
+import blueRollStanding from "./assets/products/blue-plastic-roll-standing.png";
+import blueRollHorizontal from "./assets/products/blue-plastic-roll-horizontal.png";
 import rcGlossyRollStanding from "./assets/products/rc-glossy-roll-standing.png";
 import rcGlossyRollHorizontal from "./assets/products/rc-glossy-roll-horizontal.png";
 import fashionColorInkFront from "./assets/products/fashioncolor-black-ink-front.jpg";
@@ -99,6 +101,7 @@ const PRODUCT_AVAILABILITY = {
   "plastic-film-blue": true,
   "plastic-film-white": true,
   "glossy-paper": true,
+  "blue-plastic-roll": true,
   "rc-glossy-roll": true,
   "fashioncolor-black-ink": true,
   "epson-103-black": true,
@@ -133,12 +136,12 @@ function StockNotice({ isArabic }) {
 // Independent prices for blue and white plastic medical films (EGP / 100-sheet box).
 const plasticFilmVariants = {
   Blue: [
-    { size: "A3", dimensions: "29.7 × 42 cm", price: 1000 },
-    { size: "A4", dimensions: "21 × 29.7 cm", price: 500 },
+    { size: "A3", dimensions: "29.7 × 42 cm", price: 950 },
+    { size: "A4", dimensions: "21 × 29.7 cm", price: 475 },
     { size: "8×10", dimensions: "20.3 × 25.4 cm", price: 425 },
-    { size: "11×14", dimensions: "27.9 × 35.6 cm", price: 900 },
+    { size: "11×14", dimensions: "27.9 × 35.6 cm", price: 1000 },
     { size: "A3+", dimensions: "33 × 45 cm", price: 1150 },
-    { size: "B4", dimensions: "25.7 × 36.4 cm", price: 800 },
+    { size: "B4", dimensions: "25.7 × 36.4 cm", price: 750 },
     { size: "10×12", dimensions: "25.4 × 30.5 cm", price: 650 },
   ],
   White: [
@@ -156,8 +159,8 @@ const glossyPaperVariants = [
   { size: "A3", weight: "180 GSM", price: 350 },
   { size: "A3", weight: "200 GSM", price: 380 },
   { size: "A3", weight: "230 GSM", price: 410 },
-  { size: "A4", weight: "180 GSM", price: 180 },
-  { size: "A4", weight: "200 GSM", price: 200 },
+  { size: "A4", weight: "180 GSM", price: 170 },
+  { size: "A4", weight: "200 GSM", price: 185 },
   { size: "A4", weight: "230 GSM", price: 210 },
 ];
 
@@ -230,6 +233,7 @@ const searchAliases = {
     "افلام بلاستيك ابيض للاشعة فيلم ابيض اشعة افلام طبية inkjet plastic medical imaging film white film a3 a4 8x10 11x14 b4",
   "fashioncolor-black-ink": "حبر اسود ايبسون فاشون كلر لتر 1000 مل ink black epson fashioncolor fashion color 1 liter 1000ml",
   "epson-103-black": "حبر ايبسون اصلي اسود 103 70 مل epson original genuine black ink 103 70ml ecotank",
+  "blue-plastic-roll": "رول رولات بلاستيك ازرق اشعة blue plastic medical film roll 14 inch 50 meter 14x17 11x14",
   "rc-glossy-roll": "رول جلوسي ابيض ار سي rc glossy white paper roll 14 inch 30 meter 14x17 11x14",
   "glossy-paper":
     "ورق جلوسي ورق glossy photo paper nour a3 a4 180 gsm 200 gsm 230 gsm",
@@ -376,7 +380,16 @@ function App() {
       description: isArabic
         ? "متوفر A3 وA4 بأوزان متعددة."
         : "Available in A3 & A4 with multiple paper weights.",
-      priceFrom: 160,
+      priceFrom: 170,
+    },
+    {
+      id: "blue-plastic-roll",
+      inStock: isItemAvailable("blue-plastic-roll"),
+      image: blueRollHorizontal,
+      category: isArabic ? "رولات بلاستيك" : "Plastic Film Rolls",
+      name: isArabic ? "رول بلاستيك أزرق للأشعة – 14 بوصة × 50 متر" : "Blue Plastic Medical Film Roll – 14 in × 50 m",
+      description: isArabic ? "ينتج 124 فيلم مقاس 14×17 أو حوالي 191 فيلم مقاس 11×14." : "Yields 124 sheets at 14×17 or approximately 191 sheets at 11×14.",
+      priceFrom: 2000,
     },
     {
       id: "rc-glossy-roll",
@@ -385,8 +398,8 @@ function App() {
       category: isArabic ? "رولات ورق جلوسي" : "Glossy Paper Rolls",
       name: isArabic ? "رول ورق جلوسي أبيض RC – 14 بوصة × 30 متر" : "RC White Glossy Paper Roll – 14 in × 30 m",
       description: isArabic
-        ? "رول RC جلوسي أبيض، ينتج حوالي 71 فيلم 14×17 أو 100 فيلم 11×14 حسب القص."
-        : "White RC glossy roll; yields approximately 71 sheets of 14×17 or 100 sheets of 11×14, depending on cutting.",
+        ? "رول RC جلوسي أبيض، ينتج حوالي 71 فيلم 14×17 أو 100 فيلم 11×14."
+        : "White RC glossy roll; yields approximately 71 sheets of 14×17 or 100 sheets of 11×14.",
       priceFrom: 500,
     },
     {
@@ -409,7 +422,7 @@ function App() {
       description: isArabic
         ? "أفلام فوجي ثيرمال Dry Imaging."
         : "Fuji thermal dry medical imaging film.",
-      priceFrom: 2200,
+      priceFrom: 2350,
     },
     {
       id: "huq-film",
@@ -453,7 +466,7 @@ function App() {
       description: isArabic
         ? "أحماض أكما أوتوماتيك - مظهر. الكرتونة 2 جركن."
         : "ACMA automatic X-ray developer. Carton contains 2 jerrycans.",
-      priceFrom: 2200,
+      priceFrom: 2750,
     },
     {
       id: "acma-auto-fixer",
@@ -462,7 +475,7 @@ function App() {
       category: isArabic ? "أحماض ومحاليل" : "Chemicals",
       name: "ACMA Automatic Fixer",
       description: isArabic ? "مثبت أوتوماتيك أكما. الكرتونة 2 جركن." : "ACMA automatic fixer. Carton contains 2 jerrycans.",
-      priceFrom: 1500,
+      priceFrom: 1750,
     },
     {
       id: "acma-manual-fixer",
@@ -571,7 +584,7 @@ function App() {
       systems: isArabic ? "شراء كاش فقط" : "Cash Purchase Only",
       quoteOptions: [],
       cashOnly: true,
-      price: 7500
+      price: 10000
       ,
     },
     {
@@ -675,14 +688,24 @@ function App() {
   const sonyUppGallery = [sonyUpp, sonyUppDetail1, sonyUppDetail2, sonyUppDetail3, sonyUppDetail4, sonyUppDetail5];
 
   const catalogProducts = {
+    "blue-plastic-roll": {
+      name: isArabic ? "رول بلاستيك أزرق للأشعة" : "Blue Plastic Medical Film Roll",
+      category: isArabic ? "رولات بلاستيك" : "PLASTIC FILM ROLLS",
+      gallery: [blueRollHorizontal, blueRollStanding],
+      variants: [{ size: isArabic ? "عرض 14 بوصة × طول 50 متر" : "14 in Width × 50 m Length", price: 2000 }],
+      features: isArabic
+        ? ["النوع: بلاستيك أزرق", "العرض: 14 بوصة", "الطول: 50 متر", "ينتج 124 فيلم مقاس 14×17", "ينتج حوالي 191 فيلم مقاس 11×14"]
+        : ["Type: Blue Plastic Film", "Width: 14 inches", "Length: 50 meters", "124 sheets at 14×17", "Approximately 191 sheets at 11×14"],
+      details: ["Blue Plastic Film", "14 in × 50 m", "124 × 14×17 / 191 × 11×14", "EGP 2000 / Roll"],
+    },
     "rc-glossy-roll": {
       name: isArabic ? "رول ورق جلوسي أبيض RC" : "RC White Glossy Photo Paper Roll",
       category: isArabic ? "رولات ورق جلوسي" : "GLOSSY PAPER ROLLS",
       gallery: [rcGlossyRollStanding, rcGlossyRollHorizontal],
       variants: [{ size: isArabic ? "عرض 14 بوصة × طول 30 متر" : "14 in Width × 30 m Length", price: 500 }],
       features: isArabic
-        ? ["النوع: RC جلوسي أبيض", "العرض: 14 بوصة", "الطول: 30 متر", "ينتج حوالي 71 فيلم مقاس 14×17", "ينتج حوالي 100 فيلم مقاس 11×14", "العدد الفعلي حسب طريقة القص"]
-        : ["Type: White RC Glossy", "Width: 14 inches", "Length: 30 meters", "Approximately 71 sheets at 14×17", "Approximately 100 sheets at 11×14", "Actual yield depends on cutting"],
+        ? ["النوع: RC جلوسي أبيض", "العرض: 14 بوصة", "الطول: 30 متر", "ينتج حوالي 71 فيلم مقاس 14×17", "ينتج حوالي 100 فيلم مقاس 11×14"]
+        : ["Type: White RC Glossy", "Width: 14 inches", "Length: 30 meters", "Approximately 71 sheets at 14×17", "Approximately 100 sheets at 11×14"],
       details: ["White RC Glossy", "14 in × 30 m", "71 × 14×17 / 100 × 11×14", "EGP 500 / Roll"],
     },
     "epson-103-black": {
@@ -888,7 +911,7 @@ function App() {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    if (["skydent", "acma", "acma-auto-fixer", "acma-manual-fixer", "acma-manual-developer", "fuji-green", "fuji-blue", "fashioncolor-black-ink", "epson-103-black", "rc-glossy-roll"].includes(product.id)) {
+    if (["skydent", "acma", "acma-auto-fixer", "acma-manual-fixer", "acma-manual-developer", "fuji-green", "fuji-blue", "fashioncolor-black-ink", "epson-103-black", "rc-glossy-roll", "blue-plastic-roll"].includes(product.id)) {
       setSelectedProduct(product);
       setSelectedImage(0);
       setQuantity(1);
