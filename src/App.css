@@ -3586,36 +3586,61 @@ button:disabled { opacity: .55; cursor: not-allowed; }
     padding: 7px 10px;
   }
 }
-/* Improve website text readability */
+/* Larger and clearer website fonts */
 
-.product-detail-description,
+.product-detail-description {
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  line-height: 1.9 !important;
+}
+
 .product-feature-line,
 .product-feature-line span {
-  font-size: 16px !important;
-  font-weight: 500 !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
   color: #475569 !important;
-  line-height: 1.9;
+  line-height: 1.8 !important;
 }
 
+/* Product cards */
 .product-details p,
 .printer-content > span {
-  font-size: 14px !important;
-  font-weight: 500 !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
   color: #475569 !important;
-  line-height: 1.8;
 }
 
+/* Sizes and prices */
+.size-option strong {
+  font-size: 19px !important;
+  font-weight: 700 !important;
+}
+
+.size-option span,
+.selector-title span {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+}
+
+.selector-title strong,
+.selector-label {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+
+.size-option {
+  min-height: 85px !important;
+}
+
+/* General descriptions */
 .section-heading p,
 .about-inner p,
-.quote-intro p {
-  font-size: 16px !important;
-  font-weight: 500 !important;
-  color: #475569 !important;
-}
-
+.quote-intro p,
 .product-specifications span {
-  font-size: 14px !important;
-  font-weight: 500 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
   color: #475569 !important;
 }
 
@@ -3624,11 +3649,20 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .product-detail-description,
   .product-feature-line,
   .product-feature-line span {
-    font-size: 15px !important;
+    font-size: 18px !important;
   }
 
   .product-details p,
   .printer-content > span {
+    font-size: 15px !important;
+  }
+
+  .size-option strong {
+    font-size: 17px !important;
+  }
+
+  .size-option span,
+  .selector-title span {
     font-size: 13px !important;
   }
 }
