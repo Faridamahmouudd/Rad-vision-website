@@ -360,7 +360,7 @@ function App() {
       category: isArabic ? "أفلام طبية" : "Medical Films",
       name: isArabic ? "أفلام بلاستيك أزرق للأشعة" : "Blue Plastic Medical Imaging Film",
       description: isArabic
-        ? "أفلام طباعة طبية بالقاعدة الزرقاء، 100 ورقة في العبوة."
+        ? "أفلام طباعة طبية زرقاء ، 100 فيلم في العلبة."
         : "Blue-base medical inkjet film, 100 sheets per box.",
       priceFrom: 425,
     },
@@ -371,7 +371,7 @@ function App() {
       category: isArabic ? "أفلام طبية" : "Medical Films",
       name: isArabic ? "أفلام بلاستيك أبيض للأشعة" : "White Plastic Medical Imaging Film",
       description: isArabic
-        ? "أفلام طباعة طبية بالقاعدة البيضاء، 100 ورقة في العبوة."
+        ? "أفلام طباعة طبية بيضاء ، 100 فيلم في العلبة."
         : "White-base medical inkjet film, 100 sheets per box.",
       priceFrom: 400,
     },
