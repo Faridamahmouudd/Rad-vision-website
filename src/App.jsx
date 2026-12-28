@@ -546,7 +546,7 @@ function App() {
       image: epson869,
       gallery: [epson869, epson869Detail1, epson869Detail2],
       name: "Epson 869R",
-      type: isArabic ? "طابعة طبية احترافية" : "Professional Medical Imaging Printer",
+      type: isArabic ? "طابعة ايبسون " : " Medical Imaging Printer",
       availability: isArabic
         ? ["متاحة للبيع", "متاحة بنظام Target", "متاحة بالتقسيط"]
         : ["Available for sale", "Available with Target System", "Installment plans available"],
@@ -581,7 +581,7 @@ function App() {
       gallery: [epsonM5299, epsonM5299Detail],
       name: "Epson WF-M5299",
       type: isArabic
-        ? "طابعة طبية أبيض وأسود"
+        ? "طابعة أبيض وأسود"
         : "Monochrome Medical Imaging Printer",
       availability: isArabic
         ? ["متاحة للبيع"]
@@ -653,7 +653,7 @@ function App() {
       image: xeroxC60,
       gallery: [xeroxC60],
       name: "Xerox C60 / C70",
-      type: isArabic ? "طابعة إنتاج احترافية" : "Professional Production Printer",
+      type: isArabic ? "طابعة XEROX " : " XEROX Printer",
       availability: isArabic
         ? ["متاحة بنظام Target"]
         : ["Available with Target System"],
@@ -679,7 +679,7 @@ function App() {
       image: xerox78,
       gallery: [xerox78, xerox78Detail1, xerox78Detail2, xerox78Detail3, xerox78Detail4, xerox78Detail5, xerox78Detail6],
       name: "Xerox 7835 / 7845 / 7855",
-      type: isArabic ? "طابعة أشعة Color & Black" : "Color & Black Medical Imaging Printer",
+      type: isArabic ? "طابعة XEROX" : " XEROX Printer",
       availability: isArabic
         ? ["متاحة بنظام Target"]
         : ["Available with Target System"],
@@ -2085,7 +2085,7 @@ function PlasticFilmPage({
             <ProductFeature
               text={
                 isArabic
-                  ? "100 ورقة في العبوة"
+                  ? "100 فيلم في العلبه"
                   : "100 sheets per box"
               }
             />
@@ -2424,7 +2424,7 @@ function CatalogProductPage({
           <div className="product-specifications">
             <SpecCard label={isArabic ? "المنتج" : "Product"} value={product.name} />
             <SpecCard label={isArabic ? "التفاصيل" : "Details"} value={product.details[0]} />
-            <SpecCard label={isArabic ? "العبوة" : "Packaging"} value={product.details[1]} />
+            <SpecCard label={isArabic ? "العلبة" : "Packaging"} value={product.details[1]} />
             <SpecCard label={isArabic ? "معلومات إضافية" : "Additional Info"} value={product.details.slice(2).join(" • ")} />
           </div>
         </section>
